@@ -1,0 +1,78 @@
+PS C:\Users\Lenovo\Downloads\AtukaMimikiPortal> npm run dev
+npm ERR! Missing script: "dev"
+PS C:\Users\Lenovo\Downloads\AtukaMimikiPortal> npm run dev
+npm ERR! Missing script: "dev"
+npm ERR!
+npm ERR! To see a list of scripts, run:
+npm ERR!   npm run
+
+npm ERR! A complete log of this run can be found in: C:\Users\Lenovo\AppData\Local\npm-cache\_logs\2025-04-25T04_04_43_983Z-debug-0.log
+PS C:\Users\Lenovo\Downloads\AtukaMimikiPortal> npm install
+
+up to date in 12s
+
+24 packages are looking for funding
+  run `npm fund` for details
+PS C:\Users\Lenovo\Downloads\AtukaMimikiPortal> npm run dev
+npm ERR! Missing script: "dev"
+npm ERR! 
+npm ERR! To see a list of scripts, run:
+npm ERR!   npm run
+
+npm ERR! A complete log of this run can be found in: C:\Users\Lenovo\AppData\Local\npm-cache\_logs\2025-04-25T04_05_19_804Z-debug-0.log
+PS C:\Users\Lenovo\Downloads\AtukaMimikiPortal> npm run
+Lifecycle scripts included in lenovo@1.0.0:
+  test
+    echo "Error: no test specified" && exit 1
+
+PS C:\Users\Lenovo\Downloads\AtukaMimikiPortal> npm  run build
+npm ERR! Missing script: "build"
+npm ERR!
+npm ERR! To see a list of scripts, run:
+npm ERR!   npm run
+
+npm ERR! A complete log of this run can be found in: C:\Users\Lenovo\AppData\Local\npm-cache\_logs\2025-04-25T04_05_56_029Z-debug-0.log
+PS C:\Users\Lenovo\Downloads\AtukaMimikiPortal> npm start
+npm ERR! Missing script: "start"
+npm ERR!
+npm ERR! Did you mean one of these?
+npm ERR!     npm star # Mark your favorite packages
+npm ERR!     npm stars # View packages marked as favorites
+npm ERR!
+npm ERR! To see a list of scripts, run:
+npm ERR!   npm run
+
+npm ERR! A complete log of this run can be found in: C:\Users\Lenovo\AppData\Local\npm-cache\_logs\2025-04-25T04_06_01_552Z-debug-0.log
+PS C:\Users\Lenovo\Downloads\AtukaMimikiPortal> npm install next react react-dom
+>>
+
+added 1 package, changed 5 packages, and audited 163 packages in 27s
+
+24 packages are looking for funding
+  run `npm fund` for details
+
+9 vulnerabilities (3 low, 3 moderate, 3 high)
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+PS C:\Users\Lenovo\Downloads\AtukaMimikiPortal> npx create-react-app .
+>> npm start
+>>
+Cannot create a project named "AtukaMimikiPortal" because of npm naming restrictions:
+
+  * name can no longer contain capital letters     
+
+Please choose a different project name.
+npm ERR! Missing script: "start"
+npm ERR!
+npm ERR! Did you mean one of these?
+npm ERR!     npm star # Mark your favorite packages
+npm ERR!     npm stars # View packages marked as favorites
+npm ERR!
+npm ERR! To see a list of scripts, run:
+npm ERR!   npm run
+
+npm ERR! A complete log of this run can be found in: C:\Users\Lenovo\AppData\Local\npm-cache\_logs\2025-04-25T04_07_29_410Z-debug-0.log
+PS C:\Users\Lenovo\Downloads\AtukaMimikiPortal>    
