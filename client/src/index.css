@@ -13,84 +13,84 @@
   --card-foreground: 20 14.3% 4.1%;
   --border: 20 5.9% 90%;
   --input: 20 5.9% 90%;
-  --primary: 142 34% 22%; /* #1E5631 */
-  --primary-light: 141 36% 33%; /* #2d7a47 */
-  --primary-dark: 141 46% 19%; /* #19472a */
-  --primary-foreground: 211 100% 99%;
-  --secondary: 204 70% 53%; /* #3498DB */
-  --secondary-light: 204 69% 63%; /* #5dade2 */
-  --secondary-dark: 204 70% 44%; /* #2980b9 */
+  --primary: 195 78% 41%; /* #0E8EBE Blue from the logo waves */
+  --primary-light: 195 65% 55%; /* #30A7D3 Lighter blue */
+  --primary-dark: 195 85% 32%; /* #0A6D95 Darker blue */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 120 50% 45%; /* #3AC969 Green from the logo */
+  --secondary-light: 120 60% 60%; /* #66D990 Lighter green */
+  --secondary-dark: 120 65% 35%; /* #27A14F Darker green */
   --secondary-foreground: 0 0% 98%;
-  --accent: 37 89% 51%; /* #F39C12 */
-  --accent-light: 37 85% 61%; /* #f5b041 */
-  --accent-dark: 38 88% 45%; /* #d68910 */
-  --accent-foreground: 0 0% 98%;
+  --accent: 40 100% 50%; /* #FFB300 Yellow/orange from the logo */
+  --accent-light: 40 100% 65%; /* #FFC84D Lighter yellow/orange */
+  --accent-dark: 35 100% 45%; /* #E69500 Darker yellow/orange */
+  --accent-foreground: 0 0% 20%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 60 9.1% 97.8%;
   --ring: 20 14.3% 4.1%;
   --radius: 0.5rem;
   
   /* Chart colors */
-  --chart-1: 204 70% 53%;
-  --chart-2: 142 34% 22%;
-  --chart-3: 37 89% 51%;
-  --chart-4: 0 84.2% 60.2%;
-  --chart-5: 262 83% 58%;
+  --chart-1: 195 78% 41%;
+  --chart-2: 120 50% 45%;
+  --chart-3: 40 100% 50%;
+  --chart-4: 260 50% 55%;
+  --chart-5: 320 70% 50%;
   
   /* Sidebar colors */
   --sidebar-background: 0 0% 100%;
   --sidebar-foreground: 20 14.3% 4.1%;
-  --sidebar-primary: 142 34% 22%;
+  --sidebar-primary: 195 78% 41%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 37 89% 51%;
-  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-accent: 40 100% 50%;
+  --sidebar-accent-foreground: 0 0% 20%;
   --sidebar-border: 20 5.9% 90%;
   --sidebar-ring: 20 14.3% 4.1%;
 }
 
 .dark {
-  --background: 240 10% 3.9%;
+  --background: 210 20% 12%;
   --foreground: 0 0% 98%;
-  --muted: 240 3.7% 15.9%;
+  --muted: 210 15% 20%;
   --muted-foreground: 240 5% 64.9%;
-  --popover: 240 10% 3.9%;
+  --popover: 210 20% 12%;
   --popover-foreground: 0 0% 98%;
-  --card: 240 10% 3.9%;
+  --card: 210 20% 15%;
   --card-foreground: 0 0% 98%;
-  --border: 240 3.7% 15.9%;
-  --input: 240 3.7% 15.9%;
-  --primary: 142 34% 22%;
-  --primary-light: 141 36% 33%;
-  --primary-dark: 141 46% 19%;
-  --primary-foreground: 0 0% 98%;
-  --secondary: 204 70% 53%;
-  --secondary-light: 204 69% 63%;
-  --secondary-dark: 204 70% 44%;
-  --secondary-foreground: 0 0% 98%;
-  --accent: 37 89% 51%;
-  --accent-light: 37 85% 61%;
-  --accent-dark: 38 88% 45%;
-  --accent-foreground: 0 0% 98%;
+  --border: 210 15% 20%;
+  --input: 210 15% 20%;
+  --primary: 195 78% 41%; /* #0E8EBE Blue from the logo waves */
+  --primary-light: 195 65% 55%; /* #30A7D3 Lighter blue */
+  --primary-dark: 195 85% 32%; /* #0A6D95 Darker blue */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 120 50% 45%; /* #3AC969 Green from the logo */
+  --secondary-light: 120 60% 60%; /* #66D990 Lighter green */
+  --secondary-dark: 120 65% 35%; /* #27A14F Darker green */
+  --secondary-foreground: 0 0% 100%;
+  --accent: 40 100% 50%; /* #FFB300 Yellow/orange from the logo */
+  --accent-light: 40 100% 65%; /* #FFC84D Lighter yellow/orange */
+  --accent-dark: 35 100% 45%; /* #E69500 Darker yellow/orange */
+  --accent-foreground: 0 0% 20%;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 0 0% 98%;
-  --ring: 240 4.9% 83.9%;
+  --ring: 210 15% 60%;
   
   /* Chart colors */
-  --chart-1: 204 70% 53%;
-  --chart-2: 142 34% 22%;
-  --chart-3: 37 89% 51%;
-  --chart-4: 0 84.2% 60.2%;
-  --chart-5: 262 83% 58%;
+  --chart-1: 195 78% 41%;
+  --chart-2: 120 50% 45%;
+  --chart-3: 40 100% 50%;
+  --chart-4: 260 50% 55%;
+  --chart-5: 320 70% 50%;
   
   /* Sidebar colors */
-  --sidebar-background: 240 10% 3.9%;
+  --sidebar-background: 210 20% 12%;
   --sidebar-foreground: 0 0% 98%;
-  --sidebar-primary: 142 34% 22%;
+  --sidebar-primary: 195 78% 41%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 37 89% 51%;
-  --sidebar-accent-foreground: 0 0% 100%;
-  --sidebar-border: 240 3.7% 15.9%;
-  --sidebar-ring: 240 4.9% 83.9%;
+  --sidebar-accent: 40 100% 50%;
+  --sidebar-accent-foreground: 0 0% 20%;
+  --sidebar-border: 210 15% 20%;
+  --sidebar-ring: 210 15% 60%;
 }
 
 @layer base {
@@ -158,4 +158,60 @@ html {
 
 .font-cultural {
   font-family: 'Poppins', sans-serif;
+}
+
+/* Gradient Text */
+.gradient-text-primary {
+  background: linear-gradient(135deg, hsl(195, 78%, 41%), hsl(195, 65%, 55%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-secondary {
+  background: linear-gradient(135deg, hsl(120, 50%, 45%), hsl(120, 60%, 60%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-accent {
+  background: linear-gradient(135deg, hsl(40, 100%, 50%), hsl(40, 100%, 65%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Wave effect backgrounds */
+.wave-bg {
+  position: relative;
+  overflow: hidden;
+}
+
+.wave-bg::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 15px;
+  background-size: 20px 15px;
+  background-image: radial-gradient(circle at 10px -5px, transparent 12px, hsl(var(--primary)) 13px);
+}
+
+.wave-bg-secondary::before {
+  background-image: radial-gradient(circle at 10px -5px, transparent 12px, hsl(var(--secondary)) 13px);
+}
+
+.wave-bg-accent::before {
+  background-image: radial-gradient(circle at 10px -5px, transparent 12px, hsl(var(--accent)) 13px);
+}
+
+/* Card hover effects */
+.card-hover-effect {
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.card-hover-effect:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(var(--primary), 0.2);
 }
