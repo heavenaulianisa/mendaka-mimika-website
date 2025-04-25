@@ -87,52 +87,70 @@ export default function Home() {
           className="hero-image relative h-[90vh] bg-cover bg-center" 
           style={{ backgroundImage: "url('https://images.unsplash.com/photo-1551021470-c9c3580e1890?auto=format&fit=crop&w=1600&h=900&q=80')" }}
         >
-          <div className="absolute inset-0 bg-black bg-opacity-50"></div>
+          {/* Gradient overlay with wave pattern */}
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/70 to-secondary/50"></div>
+          
+          {/* Decorative wave effect */}
+          <div className="absolute bottom-0 left-0 right-0">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" className="w-full">
+              <path fill="#ffffff" fillOpacity="1" d="M0,256L48,245.3C96,235,192,213,288,202.7C384,192,480,192,576,202.7C672,213,768,235,864,229.3C960,224,1056,192,1152,186.7C1248,181,1344,203,1392,213.3L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+          </div>
+          
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="text-center max-w-4xl px-4">
-              <h1 className="font-heading font-bold text-4xl md:text-6xl text-white mb-4">Selamat Datang di Pulau Atuka</h1>
-              <p className="font-cultural text-xl md:text-2xl text-white mb-8">Keindahan Papua Tengah yang Tersembunyi</p>
+            <div className="text-center max-w-4xl px-4 z-10">
+              <div className="inline-block bg-white/10 backdrop-blur-sm p-1 px-4 rounded-full mb-4">
+                <span className="text-white font-medium">Selamat Datang di Website Resmi</span>
+              </div>
+              <h1 className="font-heading font-bold text-4xl md:text-6xl text-white mb-4 drop-shadow-lg">
+                Desa Pulau Atuka
+              </h1>
+              <p className="font-cultural text-xl md:text-2xl text-white mb-8 drop-shadow-md">
+                Keindahan Papua Tengah yang Tersembunyi
+              </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button 
                   asChild
-                  className="bg-primary hover:bg-primary-light text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300 shadow-lg"
+                  className="bg-gradient-to-r from-primary to-primary-light hover:from-primary-light hover:to-primary text-white font-bold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
                 >
                   <a href="#profil">Jelajahi Desa Kami</a>
                 </Button>
                 <Button 
                   asChild
-                  className="bg-accent hover:bg-accent-light text-white font-bold py-3 px-8 rounded-lg transition-colors duration-300 shadow-lg"
+                  className="bg-gradient-to-r from-accent to-accent-light hover:from-accent-light hover:to-accent text-white font-bold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
                 >
                   <a href="#wisata">Destinasi Wisata</a>
                 </Button>
               </div>
             </div>
           </div>
-          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black to-transparent opacity-60"></div>
         </div>
         
         {/* Quick Info Stats */}
-        <div className="relative -mt-20 px-4">
+        <div className="relative -mt-20 px-4 z-10">
           <div className="container mx-auto">
-            <div className="bg-white rounded-lg shadow-lg p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white rounded-2xl shadow-xl p-6 grid grid-cols-1 md:grid-cols-3 gap-8 border border-gray-50">
               <StatCard 
-                icon={<Users />} 
+                icon={<Users className="h-10 w-10" />} 
                 title="Penduduk" 
                 value="1,250+" 
                 iconColor="text-primary"
               />
+              <div className="hidden md:block w-px bg-gradient-to-b from-transparent via-gray-200 to-transparent"></div>
               <StatCard 
-                icon={<MapPin />} 
+                icon={<MapPin className="h-10 w-10" />} 
                 title="Destinasi Wisata" 
                 value="12" 
                 iconColor="text-secondary"
               />
+              <div className="hidden md:block w-px bg-gradient-to-b from-transparent via-gray-200 to-transparent"></div>
               <StatCard 
-                icon={<Calendar />} 
+                icon={<Calendar className="h-10 w-10" />} 
                 title="Festival Budaya Tahunan" 
                 value="7" 
                 iconColor="text-accent"
               />
+              <div className="hidden md:block w-px bg-gradient-to-b from-transparent via-gray-200 to-transparent"></div>
             </div>
           </div>
         </div>
@@ -142,8 +160,8 @@ export default function Home() {
       <section id="profil" className="py-16 px-4">
         <div className="container mx-auto">
           <div className="text-center mb-12">
-            <h2 className="font-heading font-bold text-3xl md:text-4xl text-primary mb-4">Profil Desa Pulau Atuka</h2>
-            <div className="w-20 h-1 bg-accent mx-auto mb-6"></div>
+            <h2 className="font-heading font-bold text-3xl md:text-5xl gradient-text-primary mb-4">Profil Desa Pulau Atuka</h2>
+            <div className="w-24 h-1.5 bg-gradient-to-r from-accent to-accent-light rounded-full mx-auto mb-6"></div>
             <p className="max-w-2xl mx-auto text-lg">Mengenal lebih dekat kehidupan, budaya dan sejarah masyarakat Desa Pulau Atuka di Mimiki, Papua Tengah.</p>
           </div>
           
