@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 20 14.3% 4.1%;
+  --muted: 60 4.8% 95.9%;
+  --muted-foreground: 25 5.3% 44.7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 14.3% 4.1%;
+  --card: 0 0% 100%;
+  --card-foreground: 20 14.3% 4.1%;
+  --border: 20 5.9% 90%;
+  --input: 20 5.9% 90%;
+  --primary: 142 34% 22%; /* #1E5631 */
+  --primary-light: 141 36% 33%; /* #2d7a47 */
+  --primary-dark: 141 46% 19%; /* #19472a */
+  --primary-foreground: 211 100% 99%;
+  --secondary: 204 70% 53%; /* #3498DB */
+  --secondary-light: 204 69% 63%; /* #5dade2 */
+  --secondary-dark: 204 70% 44%; /* #2980b9 */
+  --secondary-foreground: 0 0% 98%;
+  --accent: 37 89% 51%; /* #F39C12 */
+  --accent-light: 37 85% 61%; /* #f5b041 */
+  --accent-dark: 38 88% 45%; /* #d68910 */
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 60 9.1% 97.8%;
+  --ring: 20 14.3% 4.1%;
+  --radius: 0.5rem;
+  
+  /* Chart colors */
+  --chart-1: 204 70% 53%;
+  --chart-2: 142 34% 22%;
+  --chart-3: 37 89% 51%;
+  --chart-4: 0 84.2% 60.2%;
+  --chart-5: 262 83% 58%;
+  
+  /* Sidebar colors */
+  --sidebar-background: 0 0% 100%;
+  --sidebar-foreground: 20 14.3% 4.1%;
+  --sidebar-primary: 142 34% 22%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 37 89% 51%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 20 5.9% 90%;
+  --sidebar-ring: 20 14.3% 4.1%;
+}
+
+.dark {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --primary: 142 34% 22%;
+  --primary-light: 141 36% 33%;
+  --primary-dark: 141 46% 19%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 204 70% 53%;
+  --secondary-light: 204 69% 63%;
+  --secondary-dark: 204 70% 44%;
+  --secondary-foreground: 0 0% 98%;
+  --accent: 37 89% 51%;
+  --accent-light: 37 85% 61%;
+  --accent-dark: 38 88% 45%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 240 4.9% 83.9%;
+  
+  /* Chart colors */
+  --chart-1: 204 70% 53%;
+  --chart-2: 142 34% 22%;
+  --chart-3: 37 89% 51%;
+  --chart-4: 0 84.2% 60.2%;
+  --chart-5: 262 83% 58%;
+  
+  /* Sidebar colors */
+  --sidebar-background: 240 10% 3.9%;
+  --sidebar-foreground: 0 0% 98%;
+  --sidebar-primary: 142 34% 22%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 37 89% 51%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 240 3.7% 15.9%;
+  --sidebar-ring: 240 4.9% 83.9%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-body antialiased bg-background text-foreground;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+/* Custom hero pattern */
+.hero-pattern {
+  background-color: hsl(var(--primary));
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom nav link animation */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: hsl(var(--accent));
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Gallery item animation */
+.gallery-item {
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.03);
+}
+
+/* Custom fonts */
+.font-heading {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.font-body {
+  font-family: 'Nunito Sans', sans-serif;
+}
+
+.font-cultural {
+  font-family: 'Poppins', sans-serif;
+}
