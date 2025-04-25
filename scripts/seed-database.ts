@@ -82,7 +82,7 @@ const tourismData = [
 const articleData = [
   {
     title: "Pembangunan Dermaga Baru untuk Tingkatkan Aksesibilitas Pulau Atuka",
-    content: "Pemerintah daerah telah mengalokasikan dana untuk pembangunan dermaga baru di Desa Pulau Atuka. Proyek ini bertujuan untuk meningkatkan aksesibilitas dan mendukung pengembangan pariwisata di daerah tersebut. Pembangunan akan dimulai bulan depan dan diharapkan selesai dalam waktu enam bulan.",
+    content: "Pemerintah daerah telah mengalokasikan dana sebesar Rp 5 miliar untuk pembangunan dermaga baru di Desa Pulau Atuka. Proyek ini bertujuan untuk meningkatkan aksesibilitas dan mendukung pengembangan pariwisata di daerah tersebut. Pembangunan akan dimulai bulan depan dan diharapkan selesai dalam waktu enam bulan. Dermaga baru ini akan mampu menampung kapal dengan kapasitas lebih besar dan dilengkapi dengan fasilitas modern untuk bongkar muat barang serta terminal penumpang yang nyaman.",
     summary: "Pemerintah daerah telah mengalokasikan dana untuk pembangunan dermaga baru di Desa Pulau Atuka. Proyek ini bertujuan untuk meningkatkan aksesibilitas dan mendukung pengembangan pariwisata di daerah tersebut.",
     imageUrl: "https://picsum.photos/id/22/800/400",
     category: "Pembangunan",
@@ -90,7 +90,7 @@ const articleData = [
   },
   {
     title: "Festival Budaya Atuka 2023 Akan Digelar Bulan Depan",
-    content: "Festival tahunan ini akan menampilkan berbagai pertunjukan budaya dan pameran kerajinan lokal dari seluruh Papua. Festival ini merupakan acara tahunan yang sangat dinantikan oleh masyarakat dan wisatawan.",
+    content: "Festival Budaya Atuka 2023 akan kembali digelar pada tanggal 15-20 September mendatang. Festival tahunan ini akan menampilkan berbagai pertunjukan budaya dan pameran kerajinan lokal dari seluruh Papua. Tahun ini, festival akan menghadirkan 50 seniman tradisional, 30 stand kerajinan tangan, dan berbagai pertunjukan tari adat. Acara akan dibuka dengan upacara adat dan ditutup dengan pertunjukan musik kontemporer yang menggabungkan unsur tradisional Papua dengan musik modern.",
     summary: "Festival tahunan ini akan menampilkan berbagai pertunjukan budaya dan pameran kerajinan lokal dari seluruh Papua.",
     imageUrl: "https://picsum.photos/id/145/500/300",
     category: "Budaya",
@@ -98,7 +98,7 @@ const articleData = [
   },
   {
     title: "Program Beasiswa untuk Pelajar Desa Pulau Atuka",
-    content: "Pemerintah daerah meluncurkan program beasiswa untuk mendukung pendidikan anak-anak dari Desa Pulau Atuka. Program ini akan membantu siswa berbakat untuk melanjutkan pendidikan ke jenjang yang lebih tinggi.",
+    content: "Pemerintah daerah meluncurkan program beasiswa untuk mendukung pendidikan anak-anak dari Desa Pulau Atuka. Program ini akan membantu siswa berbakat untuk melanjutkan pendidikan ke jenjang yang lebih tinggi. Tahun ini, program beasiswa akan mencakup 25 siswa SMA dan 10 mahasiswa dengan total anggaran Rp 500 juta. Beasiswa mencakup biaya pendidikan, buku, dan tunjangan bulanan.",
     summary: "Pemerintah daerah meluncurkan program beasiswa untuk mendukung pendidikan anak-anak dari Desa Pulau Atuka.",
     imageUrl: "https://picsum.photos/id/50/500/300",
     category: "Pendidikan",
@@ -106,7 +106,7 @@ const articleData = [
   },
   {
     title: "Upaya Konservasi Terumbu Karang di Perairan Pulau Atuka",
-    content: "Kelompok lingkungan lokal bekerja sama dengan pemerintah untuk melindungi ekosistem terumbu karang di sekitar Pulau Atuka. Upaya ini penting untuk menjaga keanekaragaman hayati laut dan mendukung pariwisata berkelanjutan.",
+    content: "Kelompok lingkungan lokal bekerja sama dengan pemerintah untuk melindungi ekosistem terumbu karang di sekitar Pulau Atuka. Tim konservasi telah memetakan area seluas 500 hektar terumbu karang dan mengidentifikasi 150 spesies ikan yang hidup di dalamnya. Program ini melibatkan masyarakat lokal dalam pengawasan dan pemeliharaan terumbu karang, serta memberikan pelatihan tentang praktik penangkapan ikan yang berkelanjutan.",
     summary: "Kelompok lingkungan lokal bekerja sama dengan pemerintah untuk melindungi ekosistem terumbu karang di sekitar Pulau Atuka.",
     imageUrl: "https://picsum.photos/id/135/500/300",
     category: "Lingkungan",
@@ -114,11 +114,43 @@ const articleData = [
   },
   {
     title: "Program Kesehatan Gratis untuk Penduduk Desa",
-    content: "Dinas Kesehatan meluncurkan program pemeriksaan kesehatan gratis untuk seluruh penduduk Desa Pulau Atuka. Program ini bertujuan untuk meningkatkan kesadaran akan pentingnya kesehatan dan memberikan layanan preventif.",
+    content: "Dinas Kesehatan meluncurkan program pemeriksaan kesehatan gratis untuk seluruh penduduk Desa Pulau Atuka. Program ini mencakup pemeriksaan umum, gigi, mata, dan skrining penyakit tidak menular. Tim medis yang terdiri dari 5 dokter dan 10 perawat akan memberikan layanan setiap hari Senin hingga Jumat di Puskesmas Desa. Program ini juga menyediakan obat-obatan dasar secara gratis untuk masyarakat yang membutuhkan.",
     summary: "Dinas Kesehatan meluncurkan program pemeriksaan kesehatan gratis untuk seluruh penduduk Desa Pulau Atuka.",
     imageUrl: "https://picsum.photos/id/237/500/300",
     category: "Kesehatan",
     publishedAt: new Date("2023-07-02")
+  },
+  {
+    title: "Pembangunan PLTS untuk Elektrifikasi Desa",
+    content: "Kementerian ESDM bekerja sama dengan pemerintah daerah memulai pembangunan Pembangkit Listrik Tenaga Surya (PLTS) di Desa Pulau Atuka. Proyek senilai Rp 8 miliar ini akan menyediakan listrik 24 jam untuk 500 rumah tangga. PLTS akan dilengkapi dengan sistem penyimpanan energi dan diharapkan dapat beroperasi pada awal tahun 2024.",
+    summary: "Pembangunan PLTS akan menyediakan listrik 24 jam untuk 500 rumah tangga di Desa Pulau Atuka.",
+    imageUrl: "https://picsum.photos/id/160/500/300",
+    category: "Infrastruktur",
+    publishedAt: new Date("2023-08-15")
+  },
+  {
+    title: "Pelatihan Digital Marketing untuk UMKM Desa",
+    content: "Bank Indonesia bekerja sama dengan Dinas Koperasi dan UMKM mengadakan pelatihan digital marketing untuk pelaku UMKM di Desa Pulau Atuka. Sebanyak 50 pelaku UMKM akan dilatih tentang penggunaan media sosial, marketplace, dan strategi pemasaran digital. Pelatihan berlangsung selama 3 hari dan mencakup praktik langsung pembuatan konten dan pengelolaan toko online.",
+    summary: "50 pelaku UMKM akan dilatih tentang penggunaan media sosial dan marketplace dalam pelatihan digital marketing.",
+    imageUrl: "https://picsum.photos/id/180/500/300",
+    category: "Ekonomi",
+    publishedAt: new Date("2023-08-10")
+  },
+  {
+    title: "Turnamen Olahraga Antar RT Desa Pulau Atuka",
+    content: "Karang Taruna Desa Pulau Atuka menyelenggarakan turnamen olahraga antar RT yang akan berlangsung selama sebulan. Turnamen mencakup cabang olahraga sepak bola, voli, dan bulutangkis dengan total hadiah Rp 15 juta. Acara pembukaan akan dimeriahkan dengan pertandingan ekshibisi dan penampilan grup musik lokal.",
+    summary: "Karang Taruna menyelenggarakan turnamen olahraga antar RT dengan total hadiah Rp 15 juta.",
+    imageUrl: "https://picsum.photos/id/200/500/300",
+    category: "Olahraga",
+    publishedAt: new Date("2023-08-08")
+  },
+  {
+    title: "Kursus Bahasa Inggris Gratis untuk Pemandu Wisata Lokal",
+    content: "Dinas Pariwisata mengadakan kursus bahasa Inggris gratis untuk pemandu wisata lokal di Desa Pulau Atuka. Program ini bertujuan meningkatkan kemampuan komunikasi pemandu wisata dalam melayani wisatawan asing. Kursus akan berlangsung selama 3 bulan dengan 2 kali pertemuan per minggu dan dibimbing oleh instruktur berpengalaman.",
+    summary: "Dinas Pariwisata mengadakan kursus bahasa Inggris gratis untuk pemandu wisata lokal.",
+    imageUrl: "https://picsum.photos/id/220/500/300",
+    category: "Pendidikan",
+    publishedAt: new Date("2023-08-01")
   }
 ];
 
