@@ -5,6 +5,8 @@ import {
   GalleryImage, InsertGalleryImage, galleryImages,
   VillageData, InsertVillageData, villageData
 } from "@shared/schema";
+import { db } from "./db";
+import { eq, desc, lt, lte, asc } from "drizzle-orm";
 
 // Storage interface
 export interface IStorage {
@@ -435,4 +437,135 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+// Database Storage Implementation
+export class DatabaseStorage implements IStorage {
+  // Leaders
+  async getLeaders(): Promise<Leader[]> {
+    return await db.select().from(leaders);
+  }
+
+  async getLeader(id: number): Promise<Leader | undefined> {
+    const [leader] = await db.select().from(leaders).where(eq(leaders.id, id));
+    return leader;
+  }
+
+  async createLeader(leader: InsertLeader): Promise<Leader> {
+    const [newLeader] = await db.insert(leaders).values(leader).returning();
+    return newLeader;
+  }
+
+  // Tourism Spots
+  async getTourismSpots(): Promise<TourismSpot[]> {
+    return await db.select().from(tourismSpots);
+  }
+
+  async getPopularTourismSpots(limit: number): Promise<TourismSpot[]> {
+    return await db
+      .select()
+      .from(tourismSpots)
+      .where(eq(tourismSpots.isPopular, true))
+      .limit(limit);
+  }
+
+  async getTourismSpot(id: number): Promise<TourismSpot | undefined> {
+    const [spot] = await db.select().from(tourismSpots).where(eq(tourismSpots.id, id));
+    return spot;
+  }
+
+  async getTourismSpotsByCategory(category: string): Promise<TourismSpot[]> {
+    return await db
+      .select()
+      .from(tourismSpots)
+      .where(eq(tourismSpots.category, category));
+  }
+
+  async createTourismSpot(spot: InsertTourismSpot): Promise<TourismSpot> {
+    const [newSpot] = await db.insert(tourismSpots).values(spot).returning();
+    return newSpot;
+  }
+
+  // Articles
+  async getArticles(): Promise<Article[]> {
+    return await db
+      .select()
+      .from(articles)
+      .orderBy(desc(articles.publishedAt));
+  }
+
+  async getRecentArticles(limit: number): Promise<Article[]> {
+    return await db
+      .select()
+      .from(articles)
+      .orderBy(desc(articles.publishedAt))
+      .limit(limit);
+  }
+
+  async getFeaturedArticle(): Promise<Article | undefined> {
+    const [article] = await db
+      .select()
+      .from(articles)
+      .orderBy(desc(articles.publishedAt))
+      .limit(1);
+    return article;
+  }
+
+  async getArticle(id: number): Promise<Article | undefined> {
+    const [article] = await db.select().from(articles).where(eq(articles.id, id));
+    return article;
+  }
+
+  async getArticlesByCategory(category: string): Promise<Article[]> {
+    return await db
+      .select()
+      .from(articles)
+      .where(eq(articles.category, category))
+      .orderBy(desc(articles.publishedAt));
+  }
+
+  async createArticle(article: InsertArticle): Promise<Article> {
+    const [newArticle] = await db.insert(articles).values(article).returning();
+    return newArticle;
+  }
+
+  // Gallery Images
+  async getGalleryImages(): Promise<GalleryImage[]> {
+    return await db.select().from(galleryImages);
+  }
+
+  async getGalleryImagesByCategory(category: string): Promise<GalleryImage[]> {
+    return await db
+      .select()
+      .from(galleryImages)
+      .where(eq(galleryImages.category, category));
+  }
+
+  async getGalleryImage(id: number): Promise<GalleryImage | undefined> {
+    const [image] = await db.select().from(galleryImages).where(eq(galleryImages.id, id));
+    return image;
+  }
+
+  async createGalleryImage(image: InsertGalleryImage): Promise<GalleryImage> {
+    const [newImage] = await db.insert(galleryImages).values(image).returning();
+    return newImage;
+  }
+
+  // Village Data
+  async getVillageData(): Promise<VillageData[]> {
+    return await db.select().from(villageData);
+  }
+
+  async getVillageDataByCategory(category: string): Promise<VillageData[]> {
+    return await db
+      .select()
+      .from(villageData)
+      .where(eq(villageData.category, category));
+  }
+
+  async createVillageData(data: InsertVillageData): Promise<VillageData> {
+    const [newData] = await db.insert(villageData).values(data).returning();
+    return newData;
+  }
+}
+
+// Use database storage
+export const storage = new DatabaseStorage();

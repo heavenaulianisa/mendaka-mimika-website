@@ -1,4 +1,5 @@
 import { pgTable, text, serial, integer, boolean, timestamp } from "drizzle-orm/pg-core";
+import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -69,6 +70,27 @@ export const villageData = pgTable("village_data", {
 export const insertVillageDataSchema = createInsertSchema(villageData).omit({
   id: true,
 });
+
+// Define relations
+export const leadersRelations = relations(leaders, ({ }) => ({
+  // No relations for now
+}));
+
+export const tourismSpotsRelations = relations(tourismSpots, ({ }) => ({
+  // No relations for now
+}));
+
+export const articlesRelations = relations(articles, ({ }) => ({
+  // No relations for now
+}));
+
+export const galleryImagesRelations = relations(galleryImages, ({ }) => ({
+  // No relations for now
+}));
+
+export const villageDataRelations = relations(villageData, ({ }) => ({
+  // No relations for now
+}));
 
 // Export types
 export type Leader = typeof leaders.$inferSelect;
