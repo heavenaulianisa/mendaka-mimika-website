@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MapPin } from "lucide-react";
-import { ARTICLE_CATEGORIES } from "@/lib/constants";
 import { TourismSpot } from "@shared/schema";
 
 export default function TourismPage() {
@@ -11,7 +10,10 @@ export default function TourismPage() {
     queryKey: ['/api/tourism-spots']
   });
 
-  const categories = [...new Set(tourismSpots?.map(spot => spot.category) || [])];
+  // Extract unique categories or provide default categories if data not yet loaded
+  const categories = tourismSpots 
+    ? Array.from(new Set(tourismSpots.map(spot => spot.category)))
+    : ["Alam", "Pantai", "Budaya", "Kuliner", "Kerajinan"];
 
   return (
     <div className="container mx-auto px-4 py-10">
@@ -27,15 +29,15 @@ export default function TourismPage() {
       
       <Tabs defaultValue={categories[0] || "Alam"} className="mb-8">
         <TabsList className="w-full justify-start overflow-auto py-4 px-0">
-          {categories.map((category) => (
-            <TabsTrigger key={category} value={category} className="px-6">
+          {categories.map((category, index) => (
+            <TabsTrigger key={index} value={category} className="px-6">
               {category}
             </TabsTrigger>
           ))}
         </TabsList>
         
-        {categories.map((category) => (
-          <TabsContent key={category} value={category}>
+        {categories.map((category, index) => (
+          <TabsContent key={index} value={category}>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
               {tourismSpots
                 ?.filter(spot => spot.category === category)

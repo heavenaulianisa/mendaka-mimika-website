@@ -1,9 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { NewsCardSmall, NewsCardFeatured } from "@/components/ui/news-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ARTICLE_CATEGORIES } from "@/lib/constants";
 import { Article } from "@shared/schema";
 import { format } from "date-fns";
 
@@ -15,6 +13,11 @@ export default function NewsPage() {
   const { data: featuredArticle } = useQuery<Article>({
     queryKey: ['/api/articles/featured']
   });
+
+  // Get unique categories from articles
+  const categories = articles
+    ? [...new Set(articles.map(article => article.category))]
+    : ["Desa", "Pemerintahan", "Kesehatan", "Pembangunan", "Budaya"];
 
   return (
     <div className="container mx-auto px-4 py-10">
@@ -47,8 +50,8 @@ export default function NewsPage() {
           <TabsTrigger value="Semua" className="px-6">
             Semua
           </TabsTrigger>
-          {ARTICLE_CATEGORIES.map((category) => (
-            <TabsTrigger key={category} value={category} className="px-6">
+          {categories.map((category, index) => (
+            <TabsTrigger key={index} value={category} className="px-6">
               {category}
             </TabsTrigger>
           ))}
@@ -70,8 +73,8 @@ export default function NewsPage() {
           </div>
         </TabsContent>
         
-        {ARTICLE_CATEGORIES.map((category) => (
-          <TabsContent key={category} value={category}>
+        {categories.map((category, index) => (
+          <TabsContent key={index} value={category}>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
               {articles
                 ?.filter(article => article.category === category)

@@ -11,6 +11,8 @@ import TourismPage from "@/pages/tourism";
 import NewsPage from "@/pages/news";
 import GalleryPage from "@/pages/gallery";
 import DataPage from "@/pages/data";
+import AuthPage from "@/pages/auth-page";
+import AdminDashboard from "@/pages/admin-dashboard";
 import Layout from "@/components/Layout";
 
 function Router() {
@@ -23,6 +25,8 @@ function Router() {
       <Route path="/berita" component={NewsPage} />
       <Route path="/galeri" component={GalleryPage} />
       <Route path="/data" component={DataPage} />
+      <Route path="/admin" component={AuthPage} />
+      <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route component={NotFound} />
     </Switch>
   );

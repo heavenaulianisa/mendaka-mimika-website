@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { DATA_CATEGORIES } from "@/lib/constants";
 import { VillageData } from "@shared/schema";
 
 export default function DataPage() {
@@ -33,6 +32,11 @@ export default function DataPage() {
     }
   };
 
+  // Extract unique categories from data
+  const categories = villageData 
+    ? [...new Set(villageData.map(item => item.category))] 
+    : ['demografi', 'ekonomi', 'pendidikan', 'kesehatan', 'infrastruktur'];
+
   return (
     <div className="container mx-auto px-4 py-10">
       <h1 className="text-3xl font-bold mb-6 gradient-text-primary">Data Desa Pulau Atuka</h1>
@@ -45,17 +49,17 @@ export default function DataPage() {
         </p>
       </div>
       
-      <Tabs defaultValue={DATA_CATEGORIES[0]} className="mb-8">
+      <Tabs defaultValue={categories[0]} className="mb-8">
         <TabsList className="w-full justify-start overflow-auto py-4 px-0">
-          {DATA_CATEGORIES.map((category) => (
-            <TabsTrigger key={category} value={category} className="px-6 capitalize">
+          {categories.map((category, index) => (
+            <TabsTrigger key={index} value={category} className="px-6 capitalize">
               {category}
             </TabsTrigger>
           ))}
         </TabsList>
         
-        {DATA_CATEGORIES.map((category) => (
-          <TabsContent key={category} value={category}>
+        {categories.map((category, index) => (
+          <TabsContent key={index} value={category}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
               <Card>
                 <CardHeader>
