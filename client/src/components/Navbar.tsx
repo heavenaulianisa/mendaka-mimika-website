@@ -37,25 +37,25 @@ export default function Navbar() {
           
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
-            <Link href="#beranda" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
+            <Link href="/" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
               Beranda
             </Link>
-            <Link href="#profil" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
+            <Link href="/profil" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
               Profil Desa
             </Link>
-            <Link href="#lokasi" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
+            <Link href="/lokasi" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
               Lokasi
             </Link>
-            <Link href="#wisata" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
+            <Link href="/wisata" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
               Wisata
             </Link>
-            <Link href="#berita" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
+            <Link href="/berita" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
               Berita
             </Link>
-            <Link href="#galeri" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
+            <Link href="/galeri" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
               Galeri
             </Link>
-            <Link href="#data" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
+            <Link href="/data" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
               Data Desa
             </Link>
             <Link href="/admin" className="bg-gradient-to-r from-accent to-accent-light text-white px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-shadow duration-300 font-medium">
@@ -77,49 +77,49 @@ export default function Navbar() {
         <div className={`md:hidden pb-4 ${isMenuOpen ? 'block' : 'hidden'}`}>
           <nav className="flex flex-col space-y-3">
             <Link 
-              href="#beranda" 
+              href="/" 
               className="py-2 px-4 hover:bg-neutral-light rounded-lg font-medium text-neutral-dark hover:text-primary transition-all duration-200"
               onClick={closeMenu}
             >
               Beranda
             </Link>
             <Link 
-              href="#profil" 
+              href="/profil" 
               className="py-2 px-4 hover:bg-neutral-light rounded-lg font-medium text-neutral-dark hover:text-primary transition-all duration-200"
               onClick={closeMenu}
             >
               Profil Desa
             </Link>
             <Link 
-              href="#lokasi" 
+              href="/lokasi" 
               className="py-2 px-4 hover:bg-neutral-light rounded-lg font-medium text-neutral-dark hover:text-primary transition-all duration-200"
               onClick={closeMenu}
             >
               Lokasi
             </Link>
             <Link 
-              href="#wisata" 
+              href="/wisata" 
               className="py-2 px-4 hover:bg-neutral-light rounded-lg font-medium text-neutral-dark hover:text-primary transition-all duration-200"
               onClick={closeMenu}
             >
               Wisata
             </Link>
             <Link 
-              href="#berita" 
+              href="/berita" 
               className="py-2 px-4 hover:bg-neutral-light rounded-lg font-medium text-neutral-dark hover:text-primary transition-all duration-200"
               onClick={closeMenu}
             >
               Berita
             </Link>
             <Link 
-              href="#galeri" 
+              href="/galeri" 
               className="py-2 px-4 hover:bg-neutral-light rounded-lg font-medium text-neutral-dark hover:text-primary transition-all duration-200"
               onClick={closeMenu}
             >
               Galeri
             </Link>
             <Link 
-              href="#data" 
+              href="/data" 
               className="py-2 px-4 hover:bg-neutral-light rounded-lg font-medium text-neutral-dark hover:text-primary transition-all duration-200"
               onClick={closeMenu}
             >

@@ -43,37 +43,37 @@ export default function Footer() {
             <h3 className="font-heading font-bold text-xl mb-4 text-white">Tautan Cepat</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="#beranda" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
+                <Link href="/" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
                   Beranda
                 </Link>
               </li>
               <li>
-                <Link href="#profil" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
+                <Link href="/profil" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
                   Profil Desa
                 </Link>
               </li>
               <li>
-                <Link href="#lokasi" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
+                <Link href="/lokasi" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
                   Lokasi
                 </Link>
               </li>
               <li>
-                <Link href="#wisata" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
+                <Link href="/wisata" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
                   Wisata
                 </Link>
               </li>
               <li>
-                <Link href="#berita" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
+                <Link href="/berita" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
                   Berita
                 </Link>
               </li>
               <li>
-                <Link href="#galeri" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
+                <Link href="/galeri" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
                   Galeri
                 </Link>
               </li>
               <li>
-                <Link href="#data" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
+                <Link href="/data" className="text-white opacity-90 hover:text-accent hover:opacity-100 transition-colors duration-200">
                   Data Desa
                 </Link>
               </li>
