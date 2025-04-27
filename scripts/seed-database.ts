@@ -1,3 +1,5 @@
+import dotenv from 'dotenv';
+dotenv.config();
 import { Pool, neonConfig } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-serverless";
 import ws from "ws";
@@ -516,46 +518,21 @@ async function main() {
     await db.delete(galleryImages);
     await db.delete(villageData);
 
-    // Insert leaders
-    console.log("Inserting leaders...");
-    for (const leader of leaderData) {
-      await db.insert(leaders).values(leader);
-    }
+    // Insert new data
+    console.log("Inserting new data...");
 
-    // Insert tourism spots
-    console.log("Inserting tourism spots...");
-    for (const spot of tourismData) {
-      await db.insert(tourismSpots).values(spot);
-    }
+    await db.insert(leaders).values(leaderData);
+    await db.insert(tourismSpots).values(tourismData);
+    await db.insert(articles).values(articleData);
+    await db.insert(galleryImages).values(galleryData);
+    await db.insert(villageData).values(villageDataEntries);
 
-    // Insert articles
-    console.log("Inserting articles...");
-    for (const article of articleData) {
-      await db.insert(articles).values(article);
-    }
-
-    // Insert gallery images
-    console.log("Inserting gallery images...");
-    for (const image of galleryData) {
-      await db.insert(galleryImages).values(image);
-    }
-
-    // Insert village data
-    console.log("Inserting village data...");
-    for (const data of villageDataEntries) {
-      await db.insert(villageData).values(data);
-    }
-
-    console.log("✅ Database seeding completed successfully.");
+    console.log("Seeding completed successfully!");
   } catch (error) {
-    console.error("❌ Error seeding database:", error);
-    throw error;
+    console.error("Error during seeding:", error);
   } finally {
     await pool.end();
   }
 }
 
-main().catch((err) => {
-  console.error("Failed to seed database:", err);
-  process.exit(1);
-});
+main();
