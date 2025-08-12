@@ -1,16 +1,16 @@
-import { GoogleMap } from "@/components/ui/map";
-import { VILLAGE_COORDINATES } from "@/lib/constants";
+import { GoogleMap } from "../components/ui/map";
+import { VILLAGE_COORDINATES } from "../lib/constants";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
 export default function LocationPage() {
   return (
     <div className="container mx-auto px-4 py-10">
-      <h1 className="text-3xl font-bold mb-6 gradient-text-primary">Lokasi Desa Pulau Atuka</h1>
+      <h1 className="text-3xl font-bold mb-6 gradient-text-primary">Lokasi Kampung Atuka</h1>
       
       <div className="bg-white rounded-lg shadow-md p-6 mb-8">
         <h2 className="text-2xl font-semibold mb-4 text-primary">Peta Desa</h2>
         <p className="text-neutral-dark mb-6">
-          Desa Pulau Atuka terletak di Kecamatan Mimiki, Papua Tengah. Lihat lokasi kami di peta 
+          Kampung Atuka terletak di Distrik Mimika Tengah, Kabupaten Mimika, Provinsi Papua Tengah. Lihat lokasi kami di peta 
           di bawah ini dan temukan cara termudah untuk mengunjungi desa kami.
         </p>
         
@@ -19,7 +19,7 @@ export default function LocationPage() {
             center={VILLAGE_COORDINATES}
             zoom={14}
             markers={[
-              { position: VILLAGE_COORDINATES, title: "Desa Pulau Atuka" }
+              { position: VILLAGE_COORDINATES, title: "Kampung Atuka" }
             ]}
             height="400px"
           />
@@ -36,7 +36,7 @@ export default function LocationPage() {
             <li className="flex items-start">
               <MapPin className="h-5 w-5 mt-1 mr-3 text-accent" />
               <span className="text-neutral-dark">
-                Kantor Desa Pulau Atuka, Kecamatan Mimiki, Papua Tengah
+                Kantor Kampung Atuka, Distrik Mimika Tengah, Kabupaten Mimika, Provinsi Papua Tengah
               </span>
             </li>
             <li className="flex items-center">
@@ -45,7 +45,7 @@ export default function LocationPage() {
             </li>
             <li className="flex items-center">
               <Mail className="h-5 w-5 mr-3 text-accent" />
-              <span className="text-neutral-dark">info@desapulauatuka.go.id</span>
+              <span className="text-neutral-dark">info@kampungatuka.go.id</span>
             </li>
             <li className="flex items-center">
               <Clock className="h-5 w-5 mr-3 text-accent" />
@@ -55,26 +55,26 @@ export default function LocationPage() {
         </div>
         
         <div className="bg-white rounded-lg shadow-md p-6">
-          <h2 className="text-2xl font-semibold mb-4 text-primary">Akses ke Desa</h2>
+          <h2 className="text-2xl font-semibold mb-4 text-primary">Akses ke Kampung Atuka</h2>
           <div className="space-y-4">
             <div>
-              <h3 className="font-medium text-lg text-primary-dark mb-2">Dari Kota Mimiki</h3>
+              <h3 className="font-semibold text-lg text-primary-dark mb-2">Dari Kota Mimika</h3>
               <p className="text-neutral-dark">
                 Perjalanan darat sejauh 45 km menggunakan kendaraan umum atau pribadi (sekitar 1 jam), 
                 dilanjutkan dengan perjalanan perahu motor selama 30 menit.
               </p>
             </div>
             <div>
-              <h3 className="font-medium text-lg text-primary-dark mb-2">Dari Bandara Terdekat</h3>
+              <h3 className="font-semibold text-lg text-primary-dark mb-2">Dari Bandara Terdekat</h3>
               <p className="text-neutral-dark">
                 Dari Bandara Mozes Kilangin di Timika, perjalanan darat sejauh 60 km (sekitar 1,5 jam),
                 dilanjutkan dengan perjalanan perahu motor selama 30 menit.
               </p>
             </div>
             <div>
-              <h3 className="font-medium text-lg text-primary-dark mb-2">Transportasi Laut</h3>
+              <h3 className="font-semibold text-lg text-primary-dark mb-2">Transportasi Laut</h3>
               <p className="text-neutral-dark">
-                Kapal ferry reguler tersedia dari pelabuhan Mimiki dua kali seminggu 
+                Kapal ferry reguler tersedia dari pelabuhan Mimika dua kali seminggu 
                 (Selasa dan Jumat) dengan waktu tempuh sekitar 45 menit.
               </p>
             </div>
@@ -86,28 +86,28 @@ export default function LocationPage() {
         <h2 className="text-2xl font-semibold mb-4 text-primary">Informasi Penting untuk Pengunjung</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <h3 className="font-medium text-lg text-primary-dark mb-2">Akomodasi</h3>
+            <h3 className="font-semibold text-lg text-primary-dark mb-2">Akomodasi</h3>
             <p className="text-neutral-dark">
               Homestay milik warga tersedia dengan harga mulai dari Rp 200.000 per malam. 
               Pemesanan sebaiknya dilakukan minimal 3 hari sebelum kedatangan melalui kantor desa.
             </p>
           </div>
           <div>
-            <h3 className="font-medium text-lg text-primary-dark mb-2">Keamanan</h3>
+            <h3 className="font-semibold text-lg text-primary-dark mb-2">Keamanan</h3>
             <p className="text-neutral-dark">
-              Desa Pulau Atuka adalah daerah yang aman untuk dikunjungi. Pos keamanan desa beroperasi 
+              Kampung Atuka adalah daerah yang aman untuk dikunjungi. Pos keamanan desa beroperasi 
               24 jam dan dapat dihubungi di nomor (0123) 456-780.
             </p>
           </div>
           <div>
-            <h3 className="font-medium text-lg text-primary-dark mb-2">Fasilitas Kesehatan</h3>
+            <h3 className="font-semibold text-lg text-primary-dark mb-2">Fasilitas Kesehatan</h3>
             <p className="text-neutral-dark">
               Pusat Kesehatan Masyarakat (Puskesmas) terletak di pusat desa dengan tenaga medis 
               yang siap membantu setiap hari kerja dari pukul 08:00 - 16:00 WIT.
             </p>
           </div>
           <div>
-            <h3 className="font-medium text-lg text-primary-dark mb-2">Mata Uang & Pembayaran</h3>
+            <h3 className="font-semibold text-lg text-primary-dark mb-2">Mata Uang & Pembayaran</h3>
             <p className="text-neutral-dark">
               Tidak ada ATM di desa. Sebaiknya membawa uang tunai secukupnya. Sebagian besar transaksi 
               menggunakan tunai, meskipun beberapa warung sudah menerima pembayaran digital.

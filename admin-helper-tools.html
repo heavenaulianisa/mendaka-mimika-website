@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helper Tools - Admin Kampung Atuka</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .tool-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: #f9f9f9;
+        }
+        .tool-title {
+            color: #4a5568;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .copy-btn {
+            background: #28a745;
+            font-size: 12px;
+            padding: 5px 10px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛠️ Tools Admin Kampung Atuka</h1>
+        
+        <!-- URL Validator -->
+        <div class="tool-section">
+            <div class="tool-title">🔗 Validator URL Gambar</div>
+            <input type="url" id="imageUrl" placeholder="Masukkan URL gambar...">
+            <button onclick="validateImageUrl()">Validasi URL</button>
+            <div id="urlResult"></div>
+        </div>
+
+        <!-- Article Template Generator -->
+        <div class="tool-section">
+            <div class="tool-title">📝 Generator Template Artikel</div>
+            <select id="articleType">
+                <option value="">Pilih Jenis Artikel</option>
+                <option value="kegiatan">Berita Kegiatan</option>
+                <option value="pembangunan">Berita Pembangunan</option>
+                <option value="budaya">Acara Budaya</option>
+                <option value="pendidikan">Kegiatan Pendidikan</option>
+            </select>
+            <input type="text" id="eventName" placeholder="Nama kegiatan/event...">
+            <input type="date" id="eventDate">
+            <button onclick="generateTemplate()">Generate Template</button>
+            <div id="templateResult"></div>
+        </div>
+
+        <!-- Image URL Converter -->
+        <div class="tool-section">
+            <div class="tool-title">🔄 Converter Google Drive URL</div>
+            <input type="url" id="driveUrl" placeholder="Paste Google Drive share link...">
+            <button onclick="convertDriveUrl()">Convert ke Direct Link</button>
+            <div id="convertResult"></div>
+        </div>
+
+        <!-- Data Format Helper -->
+        <div class="tool-section">
+            <div class="tool-title">📊 Helper Format Data Desa</div>
+            <select id="dataCategory">
+                <option value="">Pilih Kategori</option>
+                <option value="demografis">Demografis</option>
+                <option value="ekonomi">Ekonomi</option>
+                <option value="pendidikan">Pendidikan</option>
+                <option value="kesehatan">Kesehatan</option>
+                <option value="infrastruktur">Infrastruktur</option>
+            </select>
+            <input type="text" id="dataKey" placeholder="Nama data (contoh: total_penduduk)">
+            <input type="text" id="dataValue" placeholder="Nilai data (contoh: 1416)">
+            <button onclick="generateDataFormat()">Generate Format</button>
+            <div id="dataResult"></div>
+        </div>
+
+        <!-- Quick Checklist -->
+        <div class="tool-section">
+            <div class="tool-title">✅ Checklist Sebelum Publish</div>
+            <label><input type="checkbox" id="check1"> Judul artikel sudah menarik dan jelas</label><br>
+            <label><input type="checkbox" id="check2"> URL gambar sudah divalidasi</label><br>
+            <label><input type="checkbox" id="check3"> Kategori sudah dipilih</label><br>
+            <label><input type="checkbox" id="check4"> Tanggal publikasi sudah diset</label><br>
+            <label><input type="checkbox" id="check5"> Ringkasan sudah ditulis (2-3 kalimat)</label><br>
+            <label><input type="checkbox" id="check6"> Konten minimal 10 karakter</label><br>
+            <label><input type="checkbox" id="check7"> Sudah di-proofread</label><br>
+            <button onclick="checkReadiness()">Cek Kesiapan Publish</button>
+            <div id="checklistResult"></div>
+        </div>
+    </div>
+
+    <script>
+        function validateImageUrl() {
+            const url = document.getElementById('imageUrl').value;
+            const result = document.getElementById('urlResult');
+            
+            if (!url) {
+                result.innerHTML = '<div class="error">❌ Masukkan URL terlebih dahulu!</div>';
+                return;
+            }
+            
+            try {
+                new URL(url);
+                
+                // Check if it's a valid image URL
+                const imageExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.webp'];
+                const isValidImage = imageExtensions.some(ext => 
+                    url.toLowerCase().includes(ext) || url.includes('cloudinary.com') || url.includes('imgur.com')
+                );
+                
+                if (isValidImage) {
+                    result.innerHTML = `
+                        <div class="success">✅ URL valid! 
+                            <button class="copy-btn" onclick="copyToClipboard('${url}')">Copy</button>
+                        </div>
+                        <img src="${url}" style="max-width: 200px; margin-top: 10px; border-radius: 5px;" 
+                             onerror="this.style.display='none'; this.nextSibling.style.display='block';">
+                        <div style="display:none;" class="error">❌ Gambar tidak dapat dimuat</div>
+                    `;
+                } else {
+                    result.innerHTML = '<div class="error">❌ URL tidak terlihat seperti gambar. Pastikan berakhiran .jpg, .png, dll</div>';
+                }
+            } catch (e) {
+                result.innerHTML = '<div class="error">❌ Format URL tidak valid!</div>';
+            }
+        }
+        
+        function generateTemplate() {
+            const type = document.getElementById('articleType').value;
+            const eventName = document.getElementById('eventName').value;
+            const eventDate = document.getElementById('eventDate').value;
+            const result = document.getElementById('templateResult');
+            
+            if (!type || !eventName) {
+                result.innerHTML = '<div class="error">❌ Pilih jenis artikel dan masukkan nama kegiatan!</div>';
+                return;
+            }
+            
+            const dateStr = eventDate ? new Date(eventDate).toLocaleDateString('id-ID', {
+                weekday: 'long',
+                year: 'numeric', 
+                month: 'long',
+                day: 'numeric'
+            }) : '[tanggal]';
+            
+            let template = '';
+            
+            switch(type) {
+                case 'kegiatan':
+                    template = `
+<strong>Judul:</strong> "${eventName} di Kampung Atuka"
+
+<strong>Ringkasan:</strong>
+"Masyarakat Kampung Atuka mengadakan ${eventName} pada ${dateStr}. Acara dihadiri oleh [jumlah] peserta dari [area]."
+
+<strong>Konten:</strong>
+"Kampung Atuka kembali menggelar ${eventName} yang berlangsung meriah pada ${dateStr}.
+
+Kegiatan ini diikuti oleh [jumlah peserta] dan berlangsung di [lokasi]. [Deskripsi detail kegiatan].
+
+[Nama pemimpin] menyampaikan bahwa kegiatan ini bertujuan untuk [tujuan].
+
+Antusiasme warga sangat tinggi, terlihat dari [bukti antusiasme].
+
+Kegiatan ditutup dengan [penutupan] dan diharapkan dapat [harapan ke depan]."
+                    `;
+                    break;
+                case 'pembangunan':
+                    template = `
+<strong>Judul:</strong> "Pembangunan ${eventName} di Kampung Atuka"
+
+<strong>Ringkasan:</strong>
+"Pembangunan ${eventName} di Kampung Atuka telah mencapai [progress]. Proyek ini diharapkan selesai pada [waktu]."
+
+<strong>Konten:</strong>
+"Proyek pembangunan ${eventName} di Kampung Atuka mengalami kemajuan signifikan.
+
+Per ${dateStr}, progress pembangunan telah mencapai [persentase].
+
+[Detail kemajuan dan tahapan yang sudah diselesaikan].
+
+Kepala Desa [nama] menyatakan bahwa pembangunan ini akan [manfaat].
+
+Warga sangat antusias karena [alasan].
+
+Diharapkan proyek ini dapat selesai tepat waktu pada [target waktu] dan memberikan manfaat besar bagi masyarakat."
+                    `;
+                    break;
+            }
+            
+            result.innerHTML = `
+                <div class="success">
+                    <div>✅ Template berhasil dibuat!</div>
+                    <textarea readonly style="height: 300px; margin-top: 10px;">${template}</textarea>
+                    <button class="copy-btn" onclick="copyToClipboard(\`${template.replace(/`/g, '\\`')}\`)">Copy Template</button>
+                </div>
+            `;
+        }
+        
+        function convertDriveUrl() {
+            const url = document.getElementById('driveUrl').value;
+            const result = document.getElementById('convertResult');
+            
+            if (!url) {
+                result.innerHTML = '<div class="error">❌ Masukkan URL Google Drive!</div>';
+                return;
+            }
+            
+            // Extract file ID from Google Drive URL
+            const fileIdMatch = url.match(/\/file\/d\/([a-zA-Z0-9-_]+)/);
+            
+            if (fileIdMatch) {
+                const fileId = fileIdMatch[1];
+                const directUrl = `https://drive.google.com/uc?export=view&id=${fileId}`;
+                
+                result.innerHTML = `
+                    <div class="success">
+                        ✅ URL berhasil dikonversi!
+                        <input type="text" value="${directUrl}" readonly style="margin-top: 10px;">
+                        <button class="copy-btn" onclick="copyToClipboard('${directUrl}')">Copy</button>
+                    </div>
+                `;
+            } else {
+                result.innerHTML = '<div class="error">❌ URL Google Drive tidak valid! Pastikan menggunakan sharing link yang benar.</div>';
+            }
+        }
+        
+        function generateDataFormat() {
+            const category = document.getElementById('dataCategory').value;
+            const dataKey = document.getElementById('dataKey').value;
+            const dataValue = document.getElementById('dataValue').value;
+            const result = document.getElementById('dataResult');
+            
+            if (!category || !dataKey || !dataValue) {
+                result.innerHTML = '<div class="error">❌ Isi semua field!</div>';
+                return;
+            }
+            
+            // Determine sub category and type based on category and key
+            let subCategory = '';
+            let type = 'text';
+            
+            if (category === 'demografis') {
+                if (dataKey.includes('penduduk') || dataKey.includes('kk')) subCategory = 'populasi';
+                else if (dataKey.includes('laki') || dataKey.includes('perempuan')) subCategory = 'gender';
+                else if (dataKey.includes('kamoro') || dataKey.includes('asmat')) subCategory = 'etnis';
+                else if (dataKey.includes('kristen') || dataKey.includes('katolik')) subCategory = 'agama';
+            }
+            
+            if (dataValue.includes('%')) type = 'percentage';
+            else if (!isNaN(dataValue)) type = 'number';
+            
+            const format = `
+Category: ${category}
+Sub Category: ${subCategory || '[tentukan sub kategori]'}
+Data Key: ${dataKey}
+Data Value: ${dataValue}
+Type: ${type}
+            `;
+            
+            result.innerHTML = `
+                <div class="success">
+                    ✅ Format data siap digunakan!
+                    <textarea readonly style="height: 120px; margin-top: 10px;">${format}</textarea>
+                    <button class="copy-btn" onclick="copyToClipboard(\`${format}\`)">Copy Format</button>
+                </div>
+            `;
+        }
+        
+        function checkReadiness() {
+            const checkboxes = ['check1', 'check2', 'check3', 'check4', 'check5', 'check6', 'check7'];
+            const checkedCount = checkboxes.filter(id => document.getElementById(id).checked).length;
+            const result = document.getElementById('checklistResult');
+            
+            if (checkedCount === checkboxes.length) {
+                result.innerHTML = '<div class="success">🎉 Siap untuk dipublish! Semua checklist sudah lengkap.</div>';
+            } else {
+                result.innerHTML = `<div class="error">⚠️ Belum siap publish. ${checkedCount}/${checkboxes.length} item sudah dicek.</div>`;
+            }
+        }
+        
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Berhasil dicopy ke clipboard!');
+            }).catch(() => {
+                alert('❌ Gagal copy. Silakan copy manual.');
+            });
+        }
+    </script>
+</body>
+</html>

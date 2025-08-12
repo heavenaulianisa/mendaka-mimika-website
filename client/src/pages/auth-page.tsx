@@ -10,11 +10,11 @@ import {
   FormItem, 
   FormLabel, 
   FormMessage 
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+} from "../components/ui/form";
+import { Input } from "../components/ui/input";
+import { Button } from "../components/ui/button";
+import { Separator } from "../components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
 import { Eye, EyeOff, Lock, Mail, User } from "lucide-react";
 
 // Login form schema
@@ -97,13 +97,13 @@ export default function AuthPage() {
   
   // Redirect if authenticated
   if (isAuthenticated) {
-    setLocation("/admin/dashboard");
+    setLocation("/admin");
     return null;
   }
 
   return (
     <div className="container mx-auto px-4 py-10">
-      <h1 className="text-3xl font-bold mb-6 gradient-text-primary text-center">Admin Portal Desa Pulau Atuka</h1>
+      <h1 className="text-3xl font-bold mb-6 gradient-text-primary text-center">Admin Portal Desa Kampung Atuka</h1>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center max-w-4xl mx-auto">
         <div className="bg-white rounded-lg shadow-lg p-6">
@@ -339,7 +339,7 @@ export default function AuthPage() {
           <div className="bg-gradient-to-br from-primary-light to-primary-dark text-white p-8 rounded-lg shadow-lg">
             <h3 className="text-2xl font-bold mb-4">Portal Admin Desa</h3>
             <p className="mb-6">
-              Selamat datang di portal admin Desa Pulau Atuka. Platform ini memungkinkan Anda mengelola:
+              Selamat datang di portal admin Desa Kampung Atuka. Platform ini memungkinkan Anda mengelola:
             </p>
             <ul className="space-y-3">
               <li className="flex items-start">
@@ -386,7 +386,7 @@ export default function AuthPage() {
               <p className="text-sm italic">
                 "Digitalisasi adalah kunci transparansi dan efisiensi pemerintahan desa di era modern."
               </p>
-              <p className="text-sm mt-2 font-semibold">- Kepala Desa Pulau Atuka</p>
+              <p className="text-sm mt-2 font-semibold">- Kepala Desa Kampung Atuka</p>
             </div>
           </div>
         </div>

@@ -73,7 +73,7 @@ export function GoogleMap({
       ref={mapRef} 
       className={`rounded-lg shadow-lg ${className}`} 
       style={{ height, width: '100%' }}
-      aria-label="Google Map showing Pulau Atuka location"
+      aria-label="Google Map showing Kampung Atuka location"
     >
       {/* Map placeholder until the API loads */}
       <div className="h-full w-full flex items-center justify-center bg-secondary bg-opacity-20">

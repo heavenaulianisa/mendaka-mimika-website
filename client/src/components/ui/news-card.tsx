@@ -1,8 +1,8 @@
 import { Link } from 'wouter';
 import { format } from 'date-fns';
 import { ArrowRightIcon } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { cn } from '@/lib/utils';
+import { Badge } from '../../components/ui/badge';
+import { cn } from '../../lib/utils';
 
 interface NewsCardSmallProps {
   id: number;
@@ -10,7 +10,7 @@ interface NewsCardSmallProps {
   summary: string;
   imageUrl: string;
   category: string;
-  publishedAt: string;
+  publishedAt: string | Date;
   className?: string;
 }
 
@@ -23,9 +23,11 @@ export function NewsCardSmall({
   publishedAt,
   className,
 }: NewsCardSmallProps) {
-  const date = new Date(publishedAt);
-  const formattedDate = format(date, 'dd MMM yyyy');
+  const date = publishedAt ? new Date(publishedAt) : null;
+  const formattedDate = date && !isNaN(date.getTime()) ? format(date, 'dd MMM yyyy, HH:mm') : '-';
   
+  // console.log('publishedAt:', publishedAt);
+
   return (
     <article className={cn("bg-white rounded-lg shadow-lg overflow-hidden", className)}>
       <img 
@@ -54,7 +56,7 @@ interface NewsCardFeaturedProps {
   summary: string;
   imageUrl: string;
   category: string;
-  publishedAt: string;
+  publishedAt: string | Date;
   className?: string;
 }
 
@@ -67,9 +69,11 @@ export function NewsCardFeatured({
   publishedAt,
   className,
 }: NewsCardFeaturedProps) {
-  const date = new Date(publishedAt);
-  const formattedDate = format(date, 'dd MMM yyyy');
+  const date = publishedAt ? new Date(publishedAt) : null;
+  const formattedDate = date && !isNaN(date.getTime()) ? format(date, 'dd MMM yyyy, HH:mm') : '-';
   
+  // console.log('publishedAt:', publishedAt);
+
   return (
     <article className={cn("bg-white rounded-lg shadow-lg overflow-hidden mb-8", className)}>
       <img 
@@ -85,7 +89,7 @@ export function NewsCardFeatured({
         <h3 className="font-heading font-bold text-2xl mb-3 text-primary-dark">{title}</h3>
         <p className="text-neutral-dark mb-4">{summary}</p>
         <Link href={`/berita/${id}`}>
-          <a className="inline-block text-secondary font-medium hover:underline flex items-center">
+          <a className="inline-flex items-center text-secondary font-medium hover:underline">
             Baca selengkapnya <ArrowRightIcon className="ml-1 h-4 w-4" />
           </a>
         </Link>

@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { Button } from "@/components/ui/button";
-import { NewsCardSmall, NewsCardFeatured } from "@/components/ui/news-card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Article } from "@shared/schema";
+import { Button } from "../components/ui/button";
+import { NewsCardSmall, NewsCardFeatured } from "../components/ui/news-card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
+import { Article } from "../../../shared/schema";
 import { format } from "date-fns";
 
 export default function NewsPage() {
@@ -21,11 +21,11 @@ export default function NewsPage() {
 
   return (
     <div className="container mx-auto px-4 py-10">
-      <h1 className="text-3xl font-bold mb-6 gradient-text-primary">Berita Desa Pulau Atuka</h1>
+      <h1 className="text-3xl font-bold mb-6 gradient-text-primary">Berita Desa Kampung Atuka</h1>
       
       <div className="bg-white rounded-lg shadow-md p-6 mb-8">
         <p className="text-neutral-dark mb-6">
-          Temukan berita dan informasi terbaru tentang kegiatan, kebijakan, dan perkembangan di Desa Pulau Atuka. 
+          Temukan berita dan informasi terbaru tentang kegiatan, kebijakan, dan perkembangan di Desa Kampung Atuka. 
           Kami secara rutin memperbarui halaman ini dengan berita-berita penting yang relevan bagi masyarakat desa 
           dan pengunjung kami.
         </p>
@@ -40,7 +40,7 @@ export default function NewsPage() {
             summary={featuredArticle.summary}
             imageUrl={featuredArticle.imageUrl}
             category={featuredArticle.category}
-            publishedAt={format(new Date(featuredArticle.publishedAt), 'dd MMMM yyyy')}
+            publishedAt={new Date(featuredArticle.publishedAt)}
           />
         </div>
       )}
@@ -67,7 +67,7 @@ export default function NewsPage() {
                 summary={article.summary}
                 imageUrl={article.imageUrl}
                 category={article.category}
-                publishedAt={format(new Date(article.publishedAt), 'dd MMMM yyyy')}
+                publishedAt={article.publishedAt}
               />
             ))}
           </div>
@@ -86,7 +86,7 @@ export default function NewsPage() {
                     summary={article.summary}
                     imageUrl={article.imageUrl}
                     category={article.category}
-                    publishedAt={format(new Date(article.publishedAt), 'dd MMMM yyyy')}
+                    publishedAt={article.publishedAt}
                   />
                 ))}
             </div>

@@ -4,3 +4,94 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Build output
+build/
+.next/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# OS generated files
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory
+coverage/
+*.lcov
+.nyc_output
+
+# Dependency directories
+jspm_packages/
+web_modules/
+
+# Optional npm cache
+.npm
+.eslintcache
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+.yarn-integrity
+
+# Parcel cache
+.cache
+.parcel-cache
+
+# Temporary files
+*.tmp
+*.temp
+
+# Documentation files (hapus baris ini jika ingin upload dokumentasi)
+# *.md
+
+# Scripts yang tidak perlu (hapus baris ini jika ingin upload scripts)
+# *.bat
+# *.mjs
+
+# Drizzle generated files
+drizzle/
+migrations/
+
+# Test files
+test-*.js
+test-*.html
+debug-*.js
+
+# Backup files
+*.backup
+*-old.*
+*-new.*

@@ -29,6 +29,7 @@ export async function setupVite(app: Express, server: Server) {
   const vite = await createViteServer({
     ...viteConfig,
     configFile: false,
+    root: path.resolve(import.meta.dirname, "..", "client"), // <=== tambah root manual di sini!
     customLogger: {
       ...viteLogger,
       error: (msg, options) => {
@@ -39,6 +40,7 @@ export async function setupVite(app: Express, server: Server) {
     server: serverOptions,
     appType: "custom",
   });
+  
 
   app.use(vite.middlewares);
   app.use("*", async (req, res, next) => {

@@ -1,18 +1,26 @@
 import dotenv from 'dotenv';
 dotenv.config();
-import { Pool, neonConfig } from "@neondatabase/serverless";
-import { drizzle } from "drizzle-orm/neon-serverless";
-import ws from "ws";
-import * as schema from "../shared/schema";
+
+import mysql from 'mysql2/promise';
+import { drizzle } from 'drizzle-orm/mysql2';
+import * as schema from '../shared/schema';
+
 import {
   leaders,
   tourismSpots,
   articles,
   galleryImages,
   villageData,
+  rtDemographics,
 } from "../shared/schema";
 
-neonConfig.webSocketConstructor = ws;
+// Koneksi ke MySQL
+const connection = await mysql.createConnection({
+  uri: process.env.DATABASE_URL,
+});
+
+// Bikin client Drizzle
+const db = drizzle(connection);
 
 // Sample data (copied from MemStorage)
 const leaderData = [
@@ -41,18 +49,45 @@ const leaderData = [
 
 const tourismData = [
   {
-    name: "Pantai Atuka",
+    name: "Pantai Pomako RT 4",
     description:
-      "Pantai berpasir putih dengan air jernih dan terumbu karang yang indah, sempurna untuk snorkeling dan berenang.",
-    imageUrl: "https://picsum.photos/id/1019/600/400",
+      "Pantai Selatan Kampung Atuka merupakan kawasan pesisir dengan hamparan pasir yang sangat luas. Garis pantainya memanjang mengarah langsung ke Laut Arafura dengan pemandangan sunset yang memukau.",
+    imageUrl: "/src/assets/images/WisataPantai.jpg",
     category: "Alam",
-    location: "2 km dari pusat desa",
+    location: "Pantai Selatan mengarah langsung ke Laut Arafura",
     isPopular: true,
   },
   {
-    name: "Air Terjun Mimiki",
+    name: "Wisata Kerajinan Edukasi Kamoro",
     description:
-      "Air terjun dengan ketinggian 30 meter yang dikelilingi hutan tropis yang lebat, menawarkan pemandangan spektakuler.",
+      "Wisata Kerajinan Kamoro merupakan salah satu potensi wisata budaya yang dimiliki oleh masyarakat Kampung Atuka, Mimika, Papua. Pengunjung dapat belajar membuat kerajinan tradisional langsung dari pengrajin lokal.",
+    imageUrl: "/src/assets/images/KerajinanTangan.jpg",
+    category: "Budaya",
+    location: "Rumah Warga Kampung Atuka",
+    isPopular: true,
+  },
+  {
+    name: "Ekowisata Hutan Mangrove Terluas di Indonesia",
+    description:
+      "Kampung Atuka memiliki kawasan hutan mangrove yang sangat luas dan menjadi salah satu ekosistem penting di Indonesia. Pengunjung dapat menjelajahi hutan mangrove dengan perahu tradisional sambil mengamati flora dan fauna khas.",
+    imageUrl: "/src/assets/images/Hutan.jpg",
+    category: "Alam",
+    location: "Kawasan Hutan Mangrove Atuka",
+    isPopular: true,
+  },
+  {
+    name: "Menjelajah Rasa Kuliner Ekstrem Khas Kamoro",
+    description:
+      "Kampung Atuka memiliki kekayaan kuliner khas yang berpotensi dikembangkan sebagai daya tarik wisata gastronomi, terutama makanan tradisional suku Kamoro yang unik dan bersejarah.",
+    imageUrl: "/src/assets/images/MasyarakatAdat.jpg",
+    category: "Kuliner",
+    location: "Area Kuliner Tradisional",
+    isPopular: true,
+  },
+  {
+    name: "Air Terjun Mimika",
+    description:
+      "Air terjun dengan ketinggian 30 meter yang dikelilingi hutan tropis yang lebat, menawarkan pemandangan spektakuler dan udara segar pegunungan.",
     imageUrl: "https://picsum.photos/id/15/600/400",
     category: "Alam",
     location: "5 km dari pusat desa",
@@ -61,8 +96,8 @@ const tourismData = [
   {
     name: "Rumah Adat Kamoro",
     description:
-      "Kunjungi rumah adat tradisional suku Kamoro yang dihiasi dengan ukiran kayu khas dan artefak budaya.",
-    imageUrl: "https://picsum.photos/id/188/600/400",
+      "Kunjungi rumah adat tradisional suku Kamoro yang dihiasi dengan ukiran kayu khas dan artefak budaya. Tempat yang sempurna untuk memahami sejarah dan tradisi lokal.",
+    imageUrl: "/src/assets/images/RumahAdat.jpg",
     category: "Budaya",
     location: "Di pusat desa",
     isPopular: false,
@@ -70,7 +105,7 @@ const tourismData = [
   {
     name: "Taman Burung Cenderawasih",
     description:
-      "Area konservasi untuk burung Cenderawasih, ikon Papua. Pengunjung dapat mengamati burung-burung langka ini di habitat alaminya.",
+      "Area konservasi untuk burung Cenderawasih, ikon Papua. Pengunjung dapat mengamati burung-burung langka ini di habitat alaminya dengan panduan dari masyarakat lokal.",
     imageUrl: "https://picsum.photos/id/200/600/400",
     category: "Alam",
     location: "7 km dari pusat desa",
@@ -79,7 +114,7 @@ const tourismData = [
   {
     name: "Festival Budaya Atuka",
     description:
-      "Festival tahunan yang menampilkan tarian tradisional, musik, dan kerajinan tangan. Biasanya diadakan pada bulan Agustus.",
+      "Festival tahunan yang menampilkan tarian tradisional, musik, dan kerajinan tangan. Biasanya diadakan pada bulan Agustus dengan partisipasi seluruh warga desa.",
     imageUrl: "https://picsum.photos/id/301/600/400",
     category: "Budaya",
     location: "Agustus setiap tahun",
@@ -88,7 +123,7 @@ const tourismData = [
   {
     name: "Spot Menyelam Karang Biru",
     description:
-      "Lokasi diving terkenal dengan terumbu karang yang masih alami dan keanekaragaman kehidupan laut yang luar biasa.",
+      "Lokasi diving terkenal dengan terumbu karang yang masih alami dan keanekaragaman kehidupan laut yang luar biasa. Cocok untuk snorkeling dan diving pemula hingga advanced.",
     imageUrl: "https://picsum.photos/id/65/600/400",
     category: "Alam",
     location: "3 km dari pantai utama",
@@ -99,11 +134,11 @@ const tourismData = [
 const articleData = [
   {
     title:
-      "Pembangunan Dermaga Baru untuk Tingkatkan Aksesibilitas Pulau Atuka",
+      "Pembangunan Dermaga Baru untuk Tingkatkan Aksesibilitas Kampung Atuka",
     content:
-      "Pemerintah daerah telah mengalokasikan dana untuk pembangunan dermaga baru di Desa Pulau Atuka. Proyek ini bertujuan untuk meningkatkan aksesibilitas dan mendukung pengembangan pariwisata di daerah tersebut. Pembangunan akan dimulai bulan depan dan diharapkan selesai dalam waktu enam bulan.",
+      "Pemerintah daerah telah mengalokasikan dana untuk pembangunan dermaga baru di Desa Kampung Atuka. Proyek ini bertujuan untuk meningkatkan aksesibilitas dan mendukung pengembangan pariwisata di daerah tersebut. Pembangunan akan dimulai bulan depan dan diharapkan selesai dalam waktu enam bulan.",
     summary:
-      "Pemerintah daerah telah mengalokasikan dana untuk pembangunan dermaga baru di Desa Pulau Atuka. Proyek ini bertujuan untuk meningkatkan aksesibilitas dan mendukung pengembangan pariwisata di daerah tersebut.",
+      "Pemerintah daerah telah mengalokasikan dana untuk pembangunan dermaga baru di Desa Kampung Atuka. Proyek ini bertujuan untuk meningkatkan aksesibilitas dan mendukung pengembangan pariwisata di daerah tersebut.",
     imageUrl: "https://picsum.photos/id/22/800/400",
     category: "Pembangunan",
     publishedAt: new Date("2023-08-12"),
@@ -119,21 +154,21 @@ const articleData = [
     publishedAt: new Date("2023-08-05"),
   },
   {
-    title: "Program Beasiswa untuk Pelajar Desa Pulau Atuka",
+    title: "Program Beasiswa untuk Pelajar Desa Kampung Atuka",
     content:
-      "Pemerintah daerah meluncurkan program beasiswa untuk mendukung pendidikan anak-anak dari Desa Pulau Atuka. Program ini akan membantu siswa berbakat untuk melanjutkan pendidikan ke jenjang yang lebih tinggi.",
+      "Pemerintah daerah meluncurkan program beasiswa untuk mendukung pendidikan anak-anak dari Desa Kampung Atuka. Program ini akan membantu siswa berbakat untuk melanjutkan pendidikan ke jenjang yang lebih tinggi.",
     summary:
-      "Pemerintah daerah meluncurkan program beasiswa untuk mendukung pendidikan anak-anak dari Desa Pulau Atuka.",
+      "Pemerintah daerah meluncurkan program beasiswa untuk mendukung pendidikan anak-anak dari Desa Kampung Atuka.",
     imageUrl: "https://picsum.photos/id/50/500/300",
     category: "Pendidikan",
     publishedAt: new Date("2023-07-28"),
   },
   {
-    title: "Upaya Konservasi Terumbu Karang di Perairan Pulau Atuka",
+    title: "Upaya Konservasi Terumbu Karang di Perairan Kampung Atuka",
     content:
-      "Kelompok lingkungan lokal bekerja sama dengan pemerintah untuk melindungi ekosistem terumbu karang di sekitar Pulau Atuka. Upaya ini penting untuk menjaga keanekaragaman hayati laut dan mendukung pariwisata berkelanjutan.",
+      "Kelompok lingkungan lokal bekerja sama dengan pemerintah untuk melindungi ekosistem terumbu karang di sekitar Kampung Atuka. Upaya ini penting untuk menjaga keanekaragaman hayati laut dan mendukung pariwisata berkelanjutan.",
     summary:
-      "Kelompok lingkungan lokal bekerja sama dengan pemerintah untuk melindungi ekosistem terumbu karang di sekitar Pulau Atuka.",
+      "Kelompok lingkungan lokal bekerja sama dengan pemerintah untuk melindungi ekosistem terumbu karang di sekitar Kampung Atuka.",
     imageUrl: "https://picsum.photos/id/135/500/300",
     category: "Lingkungan",
     publishedAt: new Date("2023-07-15"),
@@ -141,9 +176,9 @@ const articleData = [
   {
     title: "Program Kesehatan Gratis untuk Penduduk Desa",
     content:
-      "Dinas Kesehatan meluncurkan program pemeriksaan kesehatan gratis untuk seluruh penduduk Desa Pulau Atuka. Program ini bertujuan untuk meningkatkan kesadaran akan pentingnya kesehatan dan memberikan layanan preventif.",
+      "Dinas Kesehatan meluncurkan program pemeriksaan kesehatan gratis untuk seluruh penduduk Desa Kampung Atuka. Program ini bertujuan untuk meningkatkan kesadaran akan pentingnya kesehatan dan memberikan layanan preventif.",
     summary:
-      "Dinas Kesehatan meluncurkan program pemeriksaan kesehatan gratis untuk seluruh penduduk Desa Pulau Atuka.",
+      "Dinas Kesehatan meluncurkan program pemeriksaan kesehatan gratis untuk seluruh penduduk Desa Kampung Atuka.",
     imageUrl: "https://picsum.photos/id/237/500/300",
     category: "Kesehatan",
     publishedAt: new Date("2023-07-02"),
@@ -197,48 +232,56 @@ const villageDataEntries = [
   // Demografi
   {
     category: "demografi",
+    sub_category: "populasi",
     dataKey: "Total Penduduk",
     dataValue: "1,250 Orang",
     type: "text",
   },
   {
-    category: "demografi",
+    category: "demografi", 
+    sub_category: "populasi",
     dataKey: "Jumlah Keluarga",
     dataValue: "320 KK",
     type: "text",
   },
   {
     category: "demografi",
+    sub_category: "populasi",
     dataKey: "Kepadatan",
     dataValue: "45 jiwa/km²",
     type: "text",
   },
   {
     category: "demografi",
+    sub_category: "populasi",
     dataKey: "Luas Wilayah",
     dataValue: "27.8 km²",
     type: "text",
   },
   {
     category: "demografi",
+    sub_category: "usia",
     dataKey: "Usia 0-14 tahun",
     dataValue: "28",
     type: "percentage",
   },
   {
     category: "demografi",
+    sub_category: "usia",
     dataKey: "Usia 15-24 tahun",
     dataValue: "21",
     type: "percentage",
   },
   {
     category: "demografi",
+    sub_category: "usia",
     dataKey: "Usia 25-54 tahun",
     dataValue: "38",
     type: "percentage",
   },
   {
     category: "demografi",
+    sub_category: "usia",
     dataKey: "Usia 55+ tahun",
     dataValue: "13",
     type: "percentage",
@@ -488,7 +531,7 @@ const villageDataEntries = [
   {
     category: "infrastruktur",
     dataKey: "Transportasi Laut",
-    dataValue: "Kapal ferry 2x seminggu ke Mimiki",
+    dataValue: "Kapal ferry 2x seminggu ke Mimika",
     type: "text",
   },
   {
@@ -499,40 +542,88 @@ const villageDataEntries = [
   },
 ];
 
+// RT Demographics data
+const rtDemographicsData = [
+  {
+    rtNumber: "RT 01",
+    rtName: "RT 01 - Wilayah Pusat Desa",
+    jumlahKK: 28,
+    jumlahWarga: 112,
+    ketuaRT: "Bapak Yohanis Kambu",
+    contactRT: "081234567801",
+    alamatArea: "Area pusat desa dekat kantor kepala desa dan puskesmas",
+  },
+  {
+    rtNumber: "RT 02",
+    rtName: "RT 02 - Wilayah Pantai Utara",
+    jumlahKK: 18,
+    jumlahWarga: 72,
+    ketuaRT: "Bapak Marcus Yoweni",
+    contactRT: "081234567802",
+    alamatArea: "Area pantai utara dekat dermaga dan tempat wisata pantai",
+  },
+  {
+    rtNumber: "RT 03",
+    rtName: "RT 03 - Wilayah Hutan Selatan",
+    jumlahKK: 42,
+    jumlahWarga: 168,
+    ketuaRT: "Ibu Maria Tokoro",
+    contactRT: "081234567803",
+    alamatArea: "Area hutan selatan dekat air terjun dan kebun sagu",
+  },
+  {
+    rtNumber: "RT 04",
+    rtName: "RT 04 - Wilayah Pesisir Timur",
+    jumlahKK: 12,
+    jumlahWarga: 48,
+    ketuaRT: "Bapak Petrus Komoro",
+    contactRT: "081234567804",
+    alamatArea: "Area pesisir timur dekat tambak ikan dan mangrove",
+  },
+  {
+    rtNumber: "RT 05",
+    rtName: "RT 05 - Wilayah Perbukitan Barat",
+    jumlahKK: 100,
+    jumlahWarga: 400,
+    ketuaRT: "Bapak Simon Yekwauw",
+    contactRT: "081234567805",
+    alamatArea: "Area perbukitan barat dekat kebun kelapa dan rumah adat",
+  },
+];
+
 async function main() {
-  if (!process.env.DATABASE_URL) {
-    throw new Error("DATABASE_URL must be set");
-  }
-
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-  const db = drizzle({ client: pool, schema });
-
-  console.log("Starting database seeding...");
-
-  try {
-    // Clear existing data first
-    console.log("Clearing existing data...");
-    await db.delete(leaders);
-    await db.delete(tourismSpots);
-    await db.delete(articles);
-    await db.delete(galleryImages);
-    await db.delete(villageData);
-
-    // Insert new data
-    console.log("Inserting new data...");
-
-    await db.insert(leaders).values(leaderData);
-    await db.insert(tourismSpots).values(tourismData);
-    await db.insert(articles).values(articleData);
-    await db.insert(galleryImages).values(galleryData);
-    await db.insert(villageData).values(villageDataEntries);
-
-    console.log("Seeding completed successfully!");
-  } catch (error) {
-    console.error("Error during seeding:", error);
-  } finally {
-    await pool.end();
-  }
+  await db.insert(leaders).values(leaderData);
+  await db.insert(tourismSpots).values(tourismData);
+  await db.insert(articles).values(articleData);
+  await db.insert(galleryImages).values(galleryData);
+  await db.insert(villageData).values(villageDataEntries);
+  await db.insert(rtDemographics).values(rtDemographicsData);
+  
+  console.log("Seed data berhasil di-insert!");
+  
+  // Show RT Demographics summary
+  const totalStats = await db.select().from(rtDemographics);
+  const totalKK = totalStats.reduce((sum, rt) => sum + rt.jumlahKK, 0);
+  const totalWarga = totalStats.reduce((sum, rt) => sum + rt.jumlahWarga, 0);
+  
+  console.log(`\n=== RINGKASAN DATA DEMOGRAFI RT ===`);
+  console.log(`Total RT: ${totalStats.length}`);
+  console.log(`Total KK: ${totalKK}`);
+  console.log(`Total Warga: ${totalWarga}`);
+  console.log(`Rata-rata KK per RT: ${Math.round(totalKK / totalStats.length)}`);
+  console.log(`Rata-rata Warga per RT: ${Math.round(totalWarga / totalStats.length)}`);
+  console.log(`\n=== DATA PER RT ===`);
+  totalStats.forEach(rt => {
+    console.log(`${rt.rtNumber}: ${rt.jumlahKK} KK, ${rt.jumlahWarga} warga - ${rt.ketuaRT}`);
+  });
 }
 
-main();
+main()
+  .then(() => {
+    console.log("Selesai");
+    process.exit(0);
+  })
+  .catch((error) => {
+    console.error("Terjadi error saat seeding:", error);
+    process.exit(1);
+  });

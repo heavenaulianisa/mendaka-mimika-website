@@ -1,14 +1,11 @@
-import { defineConfig } from "drizzle-kit";
+import mysql from "mysql2/promise";
+import { drizzle } from "drizzle-orm/mysql2";
 
-if (!process.env.DATABASE_URL) {
-  throw new Error("DATABASE_URL, ensure the database is provisioned");
-}
-
-export default defineConfig({
-  out: "./migrations",
-  schema: "./shared/schema.ts",
-  dialect: "postgresql",
-  dbCredentials: {
-    url: process.env.DATABASE_URL,
-  },
+const pool = mysql.createPool({
+  host: "127.0.0.1",
+  user: "root",
+  password: "Admin123",
+  database: "atuka_db",
 });
+
+export const db = drizzle(pool);

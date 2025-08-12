@@ -1,11 +1,11 @@
-export const VILLAGE_NAME = "Desa Pulau Atuka";
-export const VILLAGE_LOCATION = "Mimiki, Papua Tengah";
+export const VILLAGE_NAME = "Desa Kampung Atuka";
+export const VILLAGE_LOCATION = "Mimika, Papua Tengah";
 export const VILLAGE_DESCRIPTION = "Keindahan Papua Tengah yang Tersembunyi";
 
 export const CONTACT_INFO = {
-  address: "Kantor Desa Pulau Atuka, Kecamatan Mimiki, Papua Tengah",
+  address: "Kantor Desa Kampung Atuka, Kecamatan Mimika, Papua Tengah",
   phone: "(0123) 456-789",
-  email: "info@desapulauatuka.go.id",
+  email: "info@kampungpulauatuka.go.id",
   hours: "Senin - Jumat: 08:00 - 16:00 WIT"
 };
 

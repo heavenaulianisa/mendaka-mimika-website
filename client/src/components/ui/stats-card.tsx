@@ -2,8 +2,9 @@ import { ReactNode } from 'react';
 import { 
   Card, 
   CardContent 
-} from '@/components/ui/card';
-import { cn } from '@/lib/utils';
+} from '../../components/ui/card';
+import { cn } from '../../lib/utils';
+
 
 interface StatCardProps {
   icon: ReactNode;

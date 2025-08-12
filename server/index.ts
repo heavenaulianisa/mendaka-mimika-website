@@ -1,6 +1,10 @@
-import express, { type Request, Response, NextFunction } from "express";
+import dotenv from 'dotenv';
+dotenv.config();
+import express from "express";
+import type { Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import path from 'path';
 
 const app = express();
 app.use(express.json());
@@ -56,15 +60,51 @@ app.use((req, res, next) => {
     serveStatic(app);
   }
 
-  // ALWAYS serve the app on port 5000
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
-  const port = 5000;
-  server.listen({
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
-    log(`serving on port ${port}`);
-  });
+  // Simple port configuration
+  const defaultPort = parseInt(process.env.PORT || "5173");
+  
+  // Try to start server on port, with fallback
+  const startServer = (port: number, retries: number = 0): void => {
+    const maxRetries = 10;
+    
+    const serverInstance = server.listen(port, "127.0.0.1", () => {
+      log(`🚀 Server running on http://localhost:${port}`);
+      log(`📊 Environment: ${app.get("env")}`);
+      log(`✅ Port ${port} is available and ready!`);
+      log(`🌐 Local:   http://localhost:${port}`);
+      log(`🌐 Network: http://127.0.0.1:${port}`);
+      
+      // Graceful shutdown handlers
+      const gracefulShutdown = () => {
+        log('🔄 Received shutdown signal, closing server gracefully...');
+        serverInstance.close(() => {
+          log('✅ Server closed successfully');
+          process.exit(0);
+        });
+      };
+
+      process.on('SIGTERM', gracefulShutdown);
+      process.on('SIGINT', gracefulShutdown);
+      process.on('SIGUSR2', gracefulShutdown);
+    });
+
+    serverInstance.on('error', (err: any) => {
+      if (err.code === 'EADDRINUSE') {
+        if (retries < maxRetries) {
+          const nextPort = port + 1;
+          log(`⚠️  Port ${port} is busy, trying port ${nextPort}...`);
+          startServer(nextPort, retries + 1);
+        } else {
+          log(`❌ Failed to find available port after ${maxRetries} attempts`);
+          process.exit(1);
+        }
+      } else {
+        log(`❌ Server error: ${err.message}`);
+        process.exit(1);
+      }
+    });
+  };
+
+  // Start the server
+  startServer(defaultPort);
 })();

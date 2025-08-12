@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
 import { Menu } from 'lucide-react';
-import logo from '../assets/logo.svg';
+import logo from "../assets/file.svg";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -18,20 +18,21 @@ export default function Navbar() {
     <header className="bg-white shadow-md sticky top-0 z-50">
       <div className="bg-gradient-to-r from-primary to-primary-light text-white py-1 px-4 text-center text-sm">
         <div className="container mx-auto">
-          Selamat Datang di Website Resmi Desa Pulau Atuka
+          Selamat Datang di Website Resmi Kampung Atuka
         </div>
       </div>
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center py-3">
-          <Link href="/" className="flex items-center">
+          <Link href="/"
+           className="flex items-center">
             <img 
               src={logo} 
-              alt="Logo Desa Pulau Atuka" 
+              alt="Logo Desa Kampung Atuka" 
               className="h-14 w-14 mr-3"
             />
             <div>
-              <h1 className="font-heading font-bold text-xl md:text-2xl gradient-text-primary">Desa Pulau Atuka</h1>
-              <p className="text-xs md:text-sm text-neutral-dark">Mimiki, Papua Tengah</p>
+              <h1 className="font-heading font-bold text-xl md:text-2xl gradient-text-primary">Kampung Atuka</h1>
+              <p className="text-xs md:text-sm text-neutral-dark">Distrik Mimika Tengah, Mimika, Papua Tengah</p>
             </div>
           </Link>
           
@@ -58,7 +59,8 @@ export default function Navbar() {
             <Link href="/data" className="nav-link font-medium text-neutral-dark hover:text-primary transition-colors duration-200 relative">
               Data Desa
             </Link>
-            <Link href="/admin" className="bg-gradient-to-r from-accent to-accent-light text-white px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-shadow duration-300 font-medium">
+            {/* Ganti href dari "/admin" ke "/login" */}
+            <Link href="/login" className="bg-yellow-400 text-white px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-shadow duration-300 font-medium">
               Login Admin
             </Link>
           </nav>
@@ -126,8 +128,8 @@ export default function Navbar() {
               Data Desa
             </Link>
             <Link 
-              href="/admin" 
-              className="mt-2 bg-gradient-to-r from-accent to-accent-light text-white px-4 py-2 rounded-lg text-center shadow-md hover:shadow-lg transition-shadow duration-300 font-medium"
+              href="/login" 
+              className="mt-2 bg-yellow-500 text-white px-4 py-2 rounded-lg text-center shadow-md hover:shadow-lg transition-shadow duration-300 font-medium"
               onClick={closeMenu}
             >
               Login Admin

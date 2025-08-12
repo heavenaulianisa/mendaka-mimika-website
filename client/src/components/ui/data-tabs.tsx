@@ -1,5 +1,5 @@
 import { useState, ReactNode } from 'react';
-import { cn } from '@/lib/utils';
+import { cn } from '../../lib/utils';
 
 interface TabOption {
   value: string;

@@ -1,7 +1,7 @@
 import { Link } from 'wouter';
 import { Facebook, Twitter, Instagram, Youtube, MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
+import { Input } from '../components/ui/input';
+import { Button } from '../components/ui/button';
 
 export default function Footer() {
   return (
@@ -12,16 +12,16 @@ export default function Footer() {
             <div className="flex items-center mb-4">
               <img 
                 src="https://picsum.photos/id/17/50/50" 
-                alt="Logo Desa Pulau Atuka" 
+                alt="Logo Desa Kampung Atuka" 
                 className="h-12 w-12 rounded-full mr-3 border-2 border-accent"
               />
               <div>
-                <h3 className="font-heading font-bold text-xl text-white">Desa Pulau Atuka</h3>
-                <p className="text-xs text-white opacity-80">Mimiki, Papua Tengah</p>
+                <h3 className="font-heading font-bold text-xl text-white">Kampung Atuka</h3>
+                <p className="text-xs text-white opacity-80">Distrik Mimika Tengah, Mimika, Papua Tengah</p>
               </div>
             </div>
             <p className="text-white opacity-90 mb-4">
-              Website resmi Desa Pulau Atuka yang menyajikan informasi dan layanan desa untuk masyarakat dan pengunjung.
+              Website resmi Kampung Atuka yang menyajikan informasi dan layanan desa untuk masyarakat dan pengunjung.
             </p>
             <div className="flex space-x-4">
               <a href="#" className="text-white hover:text-accent transition-colors duration-200" aria-label="Facebook">
@@ -122,7 +122,7 @@ export default function Footer() {
               <li className="flex items-start">
                 <MapPin className="h-5 w-5 mt-1 mr-3 text-accent" />
                 <span className="text-white opacity-90">
-                  Kantor Desa Pulau Atuka, Kecamatan Mimiki, Papua Tengah
+                  Kantor Desa Kampung Atuka, Distrik Mimika Tengah, Mimika, Papua Tengah
                 </span>
               </li>
               <li className="flex items-center">
@@ -131,7 +131,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center">
                 <Mail className="h-5 w-5 mr-3 text-accent" />
-                <span className="text-white opacity-90">info@desapulauatuka.go.id</span>
+                <span className="text-white opacity-90">info@kampungpulauatuka.go.id</span>
               </li>
               <li className="flex items-center">
                 <Clock className="h-5 w-5 mr-3 text-accent" />
@@ -161,7 +161,7 @@ export default function Footer() {
         <div className="border-t border-blue-800 pt-8 mt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-white opacity-90 text-sm mb-4 md:mb-0">
-              &copy; {new Date().getFullYear()} Pemerintah Desa Pulau Atuka. Hak Cipta Dilindungi.
+              &copy; {new Date().getFullYear()} KKN-PPM UGM Mendaka Mimika. Hak Cipta Dilindungi.
             </p>
             <div className="flex space-x-4">
               <a href="#" className="text-white opacity-90 hover:text-accent hover:opacity-100 text-sm transition-colors duration-200">

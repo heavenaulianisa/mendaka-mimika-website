@@ -1,16 +1,15 @@
 import { Link } from 'wouter';
-import { MapPin, ChevronRight } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { cn } from '@/lib/utils';
+import { MapPin, ChevronRight, Star } from 'lucide-react';
+import { Badge } from '../../components/ui/badge';
+import { cn } from '../../lib/utils';
 
 interface TourismCardProps {
   id: number;
   name: string;
   description: string;
   imageUrl: string;
-  category: string;
   location: string;
-  isPopular?: boolean;
+  isPopular: boolean;
   className?: string;
 }
 
@@ -19,9 +18,8 @@ export function TourismCard({
   name,
   description,
   imageUrl,
-  category,
   location,
-  isPopular = false,
+  isPopular,
   className,
 }: TourismCardProps) {
   return (
@@ -37,15 +35,14 @@ export function TourismCard({
       <div className="p-6">
         <div className="flex justify-between items-start mb-2">
           <h3 className="font-heading font-bold text-xl text-primary-dark">{name}</h3>
-          {isPopular ? (
-            <Badge className="bg-accent-light">Populer</Badge>
-          ) : (
-            <Badge className={category === 'Budaya' ? 'bg-secondary-light' : 'bg-primary-light'}>
-              {category}
+          {isPopular && (
+            <Badge className="bg-yellow-500 text-white flex items-center">
+              <Star className="h-3 w-3 mr-1" />
+              Populer
             </Badge>
           )}
         </div>
-        <p className="text-sm mb-4">{description}</p>
+        <p className="text-sm mb-4 line-clamp-3">{description}</p>
         <div className="flex justify-between items-center">
           <div className="flex items-center">
             <MapPin className="h-4 w-4 text-accent mr-1" />
